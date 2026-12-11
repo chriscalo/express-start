@@ -1,9 +1,9 @@
-const test = require("ava");
-const express = require("express");
-const clipboardy = require("clipboardy");
+import test from "ava";
+import express from "express";
+import clipboardy from "clipboardy";
 
-const { start } = require("./index");
-const { findPort } = require("./find-port");
+import { start } from "./index.js";
+import { findPort } from "./find-port.js";
 
 // NOTE: use `test.serial()` to prevent tests from fighting over the same port
 

@@ -14,8 +14,8 @@ yarn add express-start
 Usage:
 
 ``` js
-const express = require("express");
-const { start } = require("express-start");
+import express from "express";
+import { start } from "express-start";
 
 const server = express();
 
