@@ -2,7 +2,10 @@
   "name": "express-start",
   "version": "0.3.0",
   "description": "Simple utility for starting an express server with automatic port selection.",
-  "main": "index.js",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
   "source": "index.js",
   "repository": "https://github.com/chriscalo/express-start.git",
   "author": "Chris Calo <chris.calo@gmail.com>",
@@ -17,18 +20,15 @@
   },
   "devDependencies": {
     "ava": "^3.15.0",
-    "esm": "^3.2.25",
-    "express": "^4.17.1"
+    "express": "^5.3.0"
   },
   "ava": {
-    "require": [
-      "esm"
-    ],
     "failWithoutAssertions": false
   },
-  "resolutions": {
-    "clipboardy/**/cross-spawn": "^6.0.7",
-    "express/proxy-addr": "^2.0.8",
+  "overrides": {
+    "clipboardy": {
+      "cross-spawn": "^6.0.7"
+    },
     "minimist": "^1.2.6"
   }
 }

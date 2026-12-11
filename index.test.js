@@ -2,10 +2,19 @@ import test from "ava";
 import express from "express";
 import clipboardy from "clipboardy";
 
-import { start } from "./index";
-import { findPort } from "./find-port";
+import defaultExport, { start } from "./index.js";
+import { findPort } from "./find-port.js";
 
 // NOTE: use `test.serial()` to prevent tests from fighting over the same port
+
+test("Exports start() as a named and a default export", (t) => {
+  t.is(typeof start, "function");
+  t.is(defaultExport, start);
+});
+
+test("find-port.js exports findPort()", (t) => {
+  t.is(typeof findPort, "function");
+});
 
 test.serial("Starts server", async (t) => {
   const server = express();
@@ -38,6 +47,22 @@ test.serial("Copies URL to clipboard in dev", async (t) => {
   
   t.is(url.hostname, "localhost");
   t.is(url.port, String(port));
+});
+
+test.serial("Fails when PORT names a port in use", async (t) => {
+  const busyListener = await start(express(), 4000);
+  const { port } = busyListener.address();
+  
+  process.env.PORT = String(port);
+  try {
+    const error = await t.throwsAsync(start(express()));
+    const expected = "EADDRINUSE";
+    const actual = error.code;
+    t.is(actual, expected);
+  } finally {
+    delete process.env.PORT;
+    busyListener.close();
+  }
 });
 
 test.serial("Doesn't copy URL to clipboard in production", async (t) => {
