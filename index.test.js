@@ -41,17 +41,18 @@ test.serial("Copies URL to clipboard in dev", async (t) => {
 });
 
 test.serial("Fails when PORT names a port in use", async (t) => {
-  const blocker = express();
-  const blocked = await start(blocker, 4000);
-  const { port } = blocked.address();
+  const busyListener = await start(express(), 4000);
+  const { port } = busyListener.address();
   
   process.env.PORT = String(port);
   try {
     const error = await t.throwsAsync(start(express()));
-    t.is(error.code, "EADDRINUSE");
+    const expected = "EADDRINUSE";
+    const actual = error.code;
+    t.is(actual, expected);
   } finally {
     delete process.env.PORT;
-    blocked.close();
+    busyListener.close();
   }
 });
 
