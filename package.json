@@ -18,8 +18,7 @@
   "devDependencies": {
     "ava": "^2.3.0",
     "esm": "^3.2.25",
-    "express": "^4.17.1",
-    "npm-run-all": "^4.1.5"
+    "express": "^4.17.1"
   },
   "ava": {
     "require": [
