@@ -13,10 +13,10 @@
   },
   "dependencies": {
     "clipboardy": "^2.1.0",
-    "portfinder": "^1.0.23"
+    "portfinder": "^1.0.38"
   },
   "devDependencies": {
-    "ava": "^3.0.0",
+    "ava": "^3.15.0",
     "esm": "^3.2.25",
     "express": "^4.17.1"
   },
@@ -25,5 +25,10 @@
       "esm"
     ],
     "failWithoutAssertions": false
+  },
+  "resolutions": {
+    "clipboardy/**/cross-spawn": "^6.0.7",
+    "express/proxy-addr": "^2.0.8",
+    "minimist": "^1.2.6"
   }
 }
