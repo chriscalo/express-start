@@ -2,10 +2,19 @@ import test from "ava";
 import express from "express";
 import clipboardy from "clipboardy";
 
-import { start } from "./index.js";
+import defaultExport, { start } from "./index.js";
 import { findPort } from "./find-port.js";
 
 // NOTE: use `test.serial()` to prevent tests from fighting over the same port
+
+test("Exports start() as a named and a default export", (t) => {
+  t.is(typeof start, "function");
+  t.is(defaultExport, start);
+});
+
+test("find-port.js exports findPort()", (t) => {
+  t.is(typeof findPort, "function");
+});
 
 test.serial("Starts server", async (t) => {
   const server = express();
