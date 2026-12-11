@@ -7,8 +7,6 @@ Installation:
 
 ``` sh
 npm install express-start
-# or
-yarn add express-start
 ```
 
 Usage:
