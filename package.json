@@ -2,7 +2,10 @@
   "name": "express-start",
   "version": "0.3.0",
   "description": "Simple utility for starting an express server with automatic port selection.",
-  "main": "index.js",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
   "source": "index.js",
   "repository": "https://github.com/chriscalo/express-start.git",
   "author": "Chris Calo <chris.calo@gmail.com>",
