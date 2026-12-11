@@ -1,9 +1,9 @@
-import test from "ava";
-import express from "express";
-import clipboardy from "clipboardy";
+const test = require("ava");
+const express = require("express");
+const clipboardy = require("clipboardy");
 
-import { start } from "./index";
-import { findPort } from "./find-port";
+const { start } = require("./index");
+const { findPort } = require("./find-port");
 
 // NOTE: use `test.serial()` to prevent tests from fighting over the same port
 
@@ -38,6 +38,21 @@ test.serial("Copies URL to clipboard in dev", async (t) => {
   
   t.is(url.hostname, "localhost");
   t.is(url.port, String(port));
+});
+
+test.serial("Fails when the PORT environment variable names a port in use", async (t) => {
+  const blocker = express();
+  const blocked = await start(blocker, 4000);
+  const { port } = blocked.address();
+  
+  process.env.PORT = String(port);
+  try {
+    const error = await t.throwsAsync(start(express()));
+    t.is(error.code, "EADDRINUSE");
+  } finally {
+    delete process.env.PORT;
+    blocked.close();
+  }
 });
 
 test.serial("Doesn't copy URL to clipboard in production", async (t) => {

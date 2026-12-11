@@ -5,7 +5,14 @@ async function start(server, startPort = 8000) {
     const isDev = process.env.NODE_ENV !== "production";
     const PORT = process.env.PORT || await findPort(startPort);
     
-    await server.listen(PORT, async function () {
+    // Express 5's `app.listen()` calls this callback with an error when the
+    // server can't listen, for example when the port is already in use.
+    await server.listen(PORT, async function (error) {
+      if (error) {
+        reject(error);
+        return;
+      }
+      
       console.log("");
       
       if (isDev) {
