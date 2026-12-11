@@ -26,10 +26,14 @@
   "ava": {
     "failWithoutAssertions": false
   },
-  "resolutions": {
-    "clipboardy/**/cross-spawn": "^6.0.7",
-    "npm-run-all/cross-spawn": "^6.0.7",
-    "npm-run-all/shell-quote": "^1.8.4",
+  "overrides": {
+    "clipboardy": {
+      "cross-spawn": "^6.0.7"
+    },
+    "npm-run-all": {
+      "cross-spawn": "^6.0.7",
+      "shell-quote": "^1.8.4"
+    },
     "minimist": "^1.2.6"
   }
 }
