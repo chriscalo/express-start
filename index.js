@@ -30,6 +30,6 @@ export async function start(server, startPort = 8000) {
       resolve(this);
     });
   });
-};
+}
 
 export default start;
