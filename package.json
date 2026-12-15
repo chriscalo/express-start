@@ -11,25 +11,15 @@
   "author": "Chris Calo <chris.calo@gmail.com>",
   "license": "MIT",
   "scripts": {
-    "test": "ava --verbose",
-    "test:watch": "ava --watch --verbose"
+    "test": "node --test",
+    "test:watch": "node --test --watch"
   },
   "dependencies": {
-    "clipboardy": "^2.1.0",
+    "clipboardy": "^5.3.2",
     "portfinder": "^1.0.38"
   },
   "devDependencies": {
-    "ava": "^3.15.0",
     "express": "^5.3.0"
-  },
-  "ava": {
-    "failWithoutAssertions": false
-  },
-  "overrides": {
-    "clipboardy": {
-      "cross-spawn": "^6.0.7"
-    },
-    "minimist": "^1.2.6"
   },
   "engines": {
     "node": "^24.14.0 || >=25.4.0"
