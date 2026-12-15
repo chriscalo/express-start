@@ -30,5 +30,11 @@
       "cross-spawn": "^6.0.7"
     },
     "minimist": "^1.2.6"
+  },
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "volta": {
+    "node": "26.15.0"
   }
 }
