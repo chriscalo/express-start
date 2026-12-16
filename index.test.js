@@ -10,16 +10,16 @@ import { findPort } from "./find-port.js";
 // or the clipboard. Each test closes the servers it starts, so the test process
 // can exit.
 
-test("Exports start() as a named and a default export", () => {
+test("Exports start() as a named and a default export", function () {
   assert.equal(typeof start, "function");
   assert.equal(defaultExport, start);
 });
 
-test("find-port.js exports findPort()", () => {
+test("find-port.js exports findPort()", function () {
   assert.equal(typeof findPort, "function");
 });
 
-test("Starts server", async () => {
+test("Starts server", async function () {
   const listener = await start(express());
   try {
     const { port } = listener.address();
@@ -29,7 +29,7 @@ test("Starts server", async () => {
   }
 });
 
-test("Starts server with specified port", async () => {
+test("Starts server with specified port", async function () {
   const startPort = 3000;
   const listener = await start(express(), startPort);
   try {
@@ -41,7 +41,7 @@ test("Starts server with specified port", async () => {
   }
 });
 
-test("Copies URL to clipboard in dev", async () => {
+test("Copies URL to clipboard in dev", async function () {
   const listener = await start(express());
   try {
     const { port } = listener.address();
@@ -53,7 +53,7 @@ test("Copies URL to clipboard in dev", async () => {
   }
 });
 
-test("Fails when PORT names a port in use", async () => {
+test("Fails when PORT names a port in use", async function () {
   const busyListener = await start(express(), 4000);
   const { port } = busyListener.address();
   
@@ -66,7 +66,7 @@ test("Fails when PORT names a port in use", async () => {
   }
 });
 
-test("Doesn't copy URL to clipboard in production", async () => {
+test("Doesn't copy URL to clipboard in production", async function () {
   process.env.NODE_ENV = "production";
   await clipboardy.write("foo");
   

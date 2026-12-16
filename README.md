@@ -1,7 +1,7 @@
 # express-start
 
-Simple utility for starting an [express][express.js] server with
-automatic port selection.
+Simple utility for starting an [express][express.js] server with automatic port
+selection.
 
 Installation:
 
@@ -17,7 +17,7 @@ import { start } from "express-start";
 
 const server = express();
 
-server.get("/", (req, res) => {
+server.get("/", function (req, res) {
   res.send("Hello, world!");
 });
 
