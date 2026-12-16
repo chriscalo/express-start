@@ -1,77 +1,80 @@
-import test from "ava";
+import { test } from "node:test";
+import assert from "node:assert/strict";
 import express from "express";
 import clipboardy from "clipboardy";
 
 import defaultExport, { start } from "./index.js";
 import { findPort } from "./find-port.js";
 
-// NOTE: use `test.serial()` to prevent tests from fighting over the same port
+// NOTE: tests in this file run one at a time, so they don't fight over ports
+// or the clipboard. Each test closes the servers it starts, so the test process
+// can exit.
 
-test("Exports start() as a named and a default export", (t) => {
-  t.is(typeof start, "function");
-  t.is(defaultExport, start);
+test("Exports start() as a named and a default export", function () {
+  assert.equal(typeof start, "function");
+  assert.equal(defaultExport, start);
 });
 
-test("find-port.js exports findPort()", (t) => {
-  t.is(typeof findPort, "function");
+test("find-port.js exports findPort()", function () {
+  assert.equal(typeof findPort, "function");
 });
 
-test.serial("Starts server", async (t) => {
-  const server = express();
-  
-  const listener = await start(server);
-  const { port } = listener.address();
-  
-  t.is(typeof port, "number");
+test("Starts server", async function () {
+  const listener = await start(express());
+  try {
+    const { port } = listener.address();
+    assert.equal(typeof port, "number");
+  } finally {
+    listener.close();
+  }
 });
 
-test.serial("Starts server with specified port", async (t) => {
-  const server = express();
+test("Starts server with specified port", async function () {
   const startPort = 3000;
-  
-  const listener = await start(server, startPort);
-  const { port } = listener.address();
-  
-  t.is(typeof port, "number");
-  t.truthy(port >= startPort);
+  const listener = await start(express(), startPort);
+  try {
+    const { port } = listener.address();
+    assert.equal(typeof port, "number");
+    assert.ok(port >= startPort);
+  } finally {
+    listener.close();
+  }
 });
 
-test.serial("Copies URL to clipboard in dev", async (t) => {
-  const server = express();
-  
-  const listener = await start(server);
-  const { port } = listener.address();
-  
-  const clipboardEntry = await clipboardy.read();
-  const url = new URL(clipboardEntry);
-  
-  t.is(url.hostname, "localhost");
-  t.is(url.port, String(port));
+test("Copies URL to clipboard in dev", async function () {
+  const listener = await start(express());
+  try {
+    const { port } = listener.address();
+    const url = new URL(await clipboardy.read());
+    assert.equal(url.hostname, "localhost");
+    assert.equal(url.port, String(port));
+  } finally {
+    listener.close();
+  }
 });
 
-test.serial("Fails when PORT names a port in use", async (t) => {
+test("Fails when PORT names a port in use", async function () {
   const busyListener = await start(express(), 4000);
   const { port } = busyListener.address();
   
   process.env.PORT = String(port);
   try {
-    const error = await t.throwsAsync(start(express()));
-    const expected = "EADDRINUSE";
-    const actual = error.code;
-    t.is(actual, expected);
+    await assert.rejects(start(express()), { code: "EADDRINUSE" });
   } finally {
     delete process.env.PORT;
     busyListener.close();
   }
 });
 
-test.serial("Doesn't copy URL to clipboard in production", async (t) => {
-  const server = express();
-  
+test("Doesn't copy URL to clipboard in production", async function () {
   process.env.NODE_ENV = "production";
   await clipboardy.write("foo");
   
-  const listener = await start(server);
-  
-  t.is(await clipboardy.read(), "foo");
+  const listener = await start(express());
+  try {
+    assert.equal(await clipboardy.read(), "foo");
+  } finally {
+    delete process.env.NODE_ENV;
+    listener.close();
+  }
 });
